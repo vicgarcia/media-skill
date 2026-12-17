@@ -1,0 +1,87 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly: also runs the whisper.cpp job
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ["3.8", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover tests -v
+      - name: scripts parse as Python 3.8
+        run: for f in skills/media/scripts/*.py dev/*.py; do python -c "import ast,sys; ast.parse(open('$f').read(), feature_version=(3,8))"; done
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install ffmpeg imagemagick exiftool tesseract poppler
+      - run: python3 skills/media/scripts/check.py
+      - run: python3 dev/smoke.py
+
+  ubuntu:
+    # the README's Linux setup: apt tools plus ImageMagick 7's portable build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libimage-exiftool-perl tesseract-ocr poppler-utils fonts-dejavu-core espeak-ng xz-utils
+      - name: ImageMagick 7 (portable)
+        run: |
+          arch=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')
+          url=$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/ImageMagick/ImageMagick/releases/latest | grep -o "https://[^\"]*portable-Q16-HDRI-linux-$arch.tar.xz")
+          curl -fsSL "$url" | sudo tar -xJ -C /opt
+          sudo ln -sf "$(ls -d /opt/ImageMagick-*-portable-Q16-HDRI-linux-$arch | tail -1)/bin/magick" /usr/local/bin/magick
+      - run: python3 skills/media/scripts/check.py
+      - run: python3 dev/smoke.py
+
+  debian12:
+    # oldest supported ffmpeg (5.1); apt's ImageMagick 6 must be reported missing and the fallbacks used
+    runs-on: ubuntu-24.04
+    container: debian:12
+    steps:
+      - run: apt-get update && apt-get install -y python3 ffmpeg imagemagick libimage-exiftool-perl tesseract-ocr poppler-utils fonts-dejavu-core espeak-ng git
+      - uses: actions/checkout@v4
+      - run: python3 skills/media/scripts/check.py
+      - run: python3 dev/smoke.py --expect-missing magick
+
+  ffmpeg-only:
+    # just ffmpeg: every other tool must be reported missing with an install hint, and video work must still pass
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core && sudo apt-get remove -y imagemagick* libimage-exiftool-perl tesseract-ocr poppler-utils || true
+      - run: python3 skills/media/scripts/check.py
+      - run: python3 dev/smoke.py --expect-missing magick,exiftool,tesseract,pdftoppm,whisper
+
+  whisper:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng build-essential cmake
+      - name: build whisper.cpp
+        run: |
+          git clone --depth 1 https://github.com/ggml-org/whisper.cpp /tmp/whisper.cpp
+          cmake -S /tmp/whisper.cpp -B /tmp/whisper.cpp/build
+          cmake --build /tmp/whisper.cpp/build -j --config Release --target whisper-cli
+          sudo cp /tmp/whisper.cpp/build/bin/whisper-cli /usr/local/bin/
+      - run: python3 skills/media/scripts/transcribe.py --download tiny.en
+      - run: python3 dev/smoke.py
+
+  install:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: CLAUDE_CONFIG_DIR=/tmp/c PI_CODING_AGENT_DIR=/tmp/p ./install.sh all </dev/null
+      - run: test -f /tmp/c/skills/media/SKILL.md && test -f /tmp/p/skills/media/scripts/video_edit.py && test ! -d /tmp/c/skills/media/scripts/__pycache__
