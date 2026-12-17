@@ -7,7 +7,8 @@ An agent skill for video, audio and images, installed by copying `skills/media/`
 ```
 skills/media/
 ├── SKILL.md          # short router: check.py first, rules, job → script/reference table, fallbacks
-├── references/       # loaded on demand: one per tool (ffmpeg, ffprobe, magick, exiftool, tesseract, whisper),
+├── references/       # loaded on demand: one per tool (ffprobe, magick, exiftool, tesseract, whisper);
+│                     # ffmpeg split into core, edit, audio and frames;
 │                     # video-edit (the spec format), workflows (cross-tool jobs), install
 ├── templates/        # video_edit.py specs: slideshow, vertical-reframe, highlights, captions
 └── scripts/          # python 3.8+, standard library only
