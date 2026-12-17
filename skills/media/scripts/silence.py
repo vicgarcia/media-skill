@@ -85,7 +85,7 @@ def main():
         src = os.path.relpath(os.path.abspath(args.input), spec_dir)
         is_video = bool(info["video"]) and not info["video"]["image"]
         if not is_video:
-            tools.fail("--spec needs a video; for audio, cut the ranges with ffmpeg (see references/ffmpeg.md)")
+            tools.fail("--spec needs a video; for audio, cut the ranges with ffmpeg (see references/ffmpeg-edit.md)")
         v = info["video"]
         spec = {
             "size": [v["display_width"] - v["display_width"] % 2, v["display_height"] - v["display_height"] % 2],
