@@ -1,0 +1,39 @@
+{
+  "size": "landscape",
+  "fps": 30,
+  "fit": "blur",
+  "transition": {
+    "type": "fade",
+    "duration": 0.5
+  },
+  "clips": [
+    {
+      "video": "landscape.mp4",
+      "in": 1,
+      "out": 4
+    },
+    {
+      "video": "portrait.mp4",
+      "transition": "slideleft"
+    },
+    {
+      "video": "vfr.mp4",
+      "in": 0.5,
+      "out": 3,
+      "transition": "cut"
+    },
+    {
+      "video": "hdr-hlg.mp4",
+      "transition": {
+        "type": "dissolve",
+        "duration": 1
+      }
+    },
+    {
+      "video": "noaudio.mp4",
+      "out": 2,
+      "fit": "cover"
+    }
+  ],
+  "out": "out-join.mp4"
+}

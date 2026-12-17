@@ -1,0 +1,47 @@
+{
+  "size": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "clips": [
+    {
+      "video": "talk.mp4",
+      "overlays": [
+        {
+          "text": "Jane Example \u00b7 Product lead",
+          "pos": "bl",
+          "from": 0.5,
+          "to": 4
+        },
+        {
+          "video": "landscape.mp4",
+          "in": 1,
+          "pos": "tr",
+          "width": 0.3,
+          "border": 4,
+          "from": 5,
+          "to": 9
+        }
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "image": "logo.png",
+      "pos": "tl",
+      "width": 0.12,
+      "opacity": 0.85
+    }
+  ],
+  "captions": {
+    "srt": "talk.srt"
+  },
+  "audio": {
+    "music": "song.m4a",
+    "volume": 0.5,
+    "duck": true
+  },
+  "normalize": true,
+  "out": "out-talk.mp4"
+}

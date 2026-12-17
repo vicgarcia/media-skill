@@ -1,0 +1,48 @@
+{
+  "size": "vertical",
+  "fps": 30,
+  "fit": "blur",
+  "transition": {
+    "type": "fade",
+    "duration": 0.6
+  },
+  "clips": [
+    {
+      "title": "Summer 2026",
+      "subtitle": "A weekend at the lake",
+      "duration": 2.5,
+      "background": "#16324f"
+    },
+    {
+      "image": "photo-1.jpg",
+      "duration": 3,
+      "kenburns": "in"
+    },
+    {
+      "image": "photo-2.jpg",
+      "duration": 3,
+      "kenburns": "up",
+      "fit": "cover"
+    },
+    {
+      "image": "photo-4.heic",
+      "duration": 3,
+      "kenburns": "right",
+      "transition": "slideleft"
+    },
+    {
+      "image": "photo-3.png",
+      "duration": 2.5
+    },
+    {
+      "color": "#000000",
+      "duration": 1
+    }
+  ],
+  "audio": {
+    "music": "song.m4a",
+    "volume": 0.8,
+    "fade_out": 2
+  },
+  "out": "out-slideshow.mp4"
+}
