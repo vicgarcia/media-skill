@@ -34,7 +34,10 @@ Run `python3 scripts/check.py`. It lists which tools are installed and what each
 | Find or cut out pauses | `scripts/silence.py MEDIA` (`--spec out.json` for video_edit) | ffmpeg |
 | Strip GPS, device and names before sharing | `scripts/scrub.py FILES/DIRS -o OUTDIR` | exiftool (or ImageMagick / ffmpeg) |
 | Text from screenshots, scans, slides, PDFs | `references/tesseract.md`; PDFs via `pdftoppm` | tesseract, poppler |
-| Any other video or audio job: convert, compress, crop, speed, audio, GIF, subtitles, streams | `references/ffmpeg.md`; inspect with `references/ffprobe.md` | ffmpeg |
+| Any other video job: convert, encode, compress, remux, streams, metadata, batch, long jobs | `references/ffmpeg.md`; inspect with `references/ffprobe.md` | ffmpeg |
+| Hand edits: trim, crop, scale, rotate, speed, overlay, fade, concat, subtitles, GIF | `references/ffmpeg-edit.md` | ffmpeg |
+| Audio: convert, loudness, levels, mix, replace, waveform | `references/ffmpeg-audio.md` | ffmpeg |
+| Frames beyond the scripts: single frames, every N seconds, scene changes | `references/ffmpeg-frames.md` | ffmpeg |
 | Any other image job: convert, resize, crop, annotate, composite, compare, montage, batch | `references/magick.md` | ImageMagick 7 |
 | Read or write metadata, fix dates, geotag, rename or sort by date | `references/exiftool.md` | exiftool |
 | Jobs that combine tools (iPhone conversion, web-optimize photos, captioned vertical clip, slides to text, ...) | `references/workflows.md` | — |
