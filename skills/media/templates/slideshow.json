@@ -1,0 +1,17 @@
+{
+  "comment": "Photo slideshow: title card, photos with slow zoom and pan, music, fade to black. Replace the file names; add one image clip per photo (3-5 s each), varying kenburns.",
+  "size": "landscape",
+  "fps": 30,
+  "fit": "blur",
+  "transition": {"type": "fade", "duration": 0.8},
+  "clips": [
+    {"title": "Summer 2026", "subtitle": "A weekend at the lake", "duration": 3, "background": "#16324f"},
+    {"image": "photo-01.jpg", "duration": 4, "kenburns": "in"},
+    {"image": "photo-02.jpg", "duration": 4, "kenburns": "left"},
+    {"image": "photo-03.jpg", "duration": 4, "kenburns": "out"},
+    {"image": "photo-04.jpg", "duration": 4, "kenburns": "right"},
+    {"color": "#000000", "duration": 1.5}
+  ],
+  "audio": {"music": "song.m4a", "volume": 1.0, "fade_in": 1, "fade_out": 3},
+  "out": "slideshow.mp4"
+}

@@ -1,0 +1,11 @@
+{
+  "comment": "Talking head with burned-in captions and a lower third. Make talk.srt with: python3 scripts/transcribe.py talk.mp4. If the edit cuts the source, transcribe the cut instead so the times match.",
+  "fps": 30,
+  "clips": [
+    {"video": "talk.mp4",
+     "overlays": [{"text": "Jane Example · Product lead", "pos": "bl", "from": 1, "to": 6}]}
+  ],
+  "captions": {"srt": "talk.srt", "size": 0.05},
+  "normalize": true,
+  "out": "talk-captioned.mp4"
+}

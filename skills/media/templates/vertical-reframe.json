@@ -1,0 +1,11 @@
+{
+  "comment": "Reframe a landscape video for vertical social (9:16). fit blur keeps the whole picture over a blurred copy; for a full-bleed crop use fit cover and set focus (0 = left edge, 1 = right edge) on the subject.",
+  "size": "vertical",
+  "fps": 30,
+  "fit": "blur",
+  "clips": [
+    {"video": "landscape.mp4", "in": 0, "out": 45}
+  ],
+  "normalize": true,
+  "out": "vertical.mp4"
+}

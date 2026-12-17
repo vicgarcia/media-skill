@@ -1,0 +1,20 @@
+{
+  "comment": "Highlights reel: the best moments of several clips with short fades, a logo in the corner, and music that ducks under the clips' own sound.",
+  "size": "landscape",
+  "fps": 30,
+  "fit": "cover",
+  "transition": {"type": "fade", "duration": 0.4},
+  "clips": [
+    {"title": "Highlights", "duration": 2},
+    {"video": "clip-a.mp4", "in": "0:12", "out": "0:18"},
+    {"video": "clip-b.mp4", "in": "1:05", "out": "1:11", "transition": "slideleft"},
+    {"video": "clip-c.mp4", "in": 3, "out": 9.5, "volume": 0.6,
+     "overlays": [{"text": "Clip C", "pos": "bl", "from": 0.5, "to": 4}]},
+    {"video": "clip-d.mp4", "in": 40, "out": 47, "transition": "dissolve"},
+    {"color": "#000000", "duration": 1}
+  ],
+  "overlays": [{"image": "logo.png", "pos": "tr", "width": 0.12, "opacity": 0.85}],
+  "audio": {"music": "song.m4a", "volume": 0.35, "duck": true, "fade_out": 2},
+  "normalize": true,
+  "out": "highlights.mp4"
+}
